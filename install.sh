@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Sir Donny Taylor's Dotfiles Installer for CachyOS
-echo "🚀 Installing Sir Donny Taylor's Dotfiles..."
+# Hyprstellar2 Dotfiles Installer for CachyOS
+echo "🚀 Installing Hyprstellar2 Dotfiles..."
 
 # Update system
 sudo pacman -Syu --noconfirm
@@ -20,18 +20,18 @@ mkdir -p ~/dotfiles_backup
 # Download and extract dotfiles
 echo "📥 Downloading dotfiles..."
 cd /tmp
-rm -rf sir-donny-taylor-dotfiles
-git clone https://github.com/sir-donny-taylor/dotfiles.git sir-donny-taylor-dotfiles
-cd sir-donny-taylor-dotfiles
+rm -rf hyprstellar2-dotfiles
+git clone https://github.com/sirdonnytaylor-design/hyprstellar2.git hyprstellar2-dotfiles
+cd hyprstellar2-dotfiles
 
 # Copy configs
 echo "📋 Copying configurations..."
-cp -r .config/* ~/.config/
+cp -r .config/* ~/.config/ 2>/dev/null || true
 
 # Set proper permissions
 echo "🔧 Setting permissions..."
-chmod +x ~/.config/hypr/scripts/* 2>/dev/null || true
-chmod +x ~/.config/waybar/scripts/* 2>/dev/null || true
+find ~/.config/hypr/scripts/ -type f -name "*.sh" 2>/dev/null -exec chmod +x {} \; || true
+find ~/.config/waybar/scripts/ -type f -name "*.sh" 2>/dev/null -exec chmod +x {} \; || true
 
 # Create necessary directories
 echo "📁 Creating directories..."
@@ -40,8 +40,8 @@ mkdir -p ~/.local/share/fonts
 
 # Enable user services
 echo "⚡ Enabling services..."
-systemctl --user daemon-reload
+systemctl --user daemon-reload 2>/dev/null || true
 systemctl --user enable swayidle.service 2>/dev/null || true
 
-echo "✅ Dotfiles installed successfully!"
+echo "✅ Hyprstellar2 Dotfiles installed successfully!"
 echo "🔄 Reboot or run 'Hyprland' to start your new desktop environment!"
